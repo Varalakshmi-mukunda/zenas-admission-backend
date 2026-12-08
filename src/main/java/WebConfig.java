@@ -14,7 +14,11 @@ public class WebConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/api/**")
-                        .allowedOrigins("https://zenas-admission-system.netlify.app")
+                        .allowedOrigins(
+                                "https://zenas-admission-system.netlify.app",
+                                "http://localhost:5173",
+                                "http://localhost:5174"
+                        )
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
                         .allowedHeaders("*");
             }
